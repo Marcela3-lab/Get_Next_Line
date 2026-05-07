@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marcebar <marcebar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marcela <marcela@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 15:00:50 by marcebar          #+#    #+#             */
-/*   Updated: 2026/05/05 17:38:22 by marcebar         ###   ########.fr       */
+/*   Updated: 2026/05/07 03:38:10 by marcela          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,47 +18,33 @@
 #define BUFFER_SIZE 9
 
 //ler uma linha
+char *reading_rest (char *rest, int fd)
+{
+	int bytes;
+	char *buff_temp;
+	
+	bytes = 1;
+	buff_temp = malloc((BUFFER_SIZE + 1)* sizeof(char));
+	if (buff_temp == NULL)
+		return (NULL);
+		
+	while (!ft_strchr(rest, '\n') && bytes != 0)
+	{
+		rest = read(fd, buff_temp, BUFFER_SIZE);
+		if (bytes == -1)
+		{
+			free(buff_temp);
+			return (NULL);
+		}
+		buff_temp[bytes] = '\0';
+		rest = ft_strjoin(rest, buff_temp);
+	}
+	free(buff_temp);
+	return (bytes);
+}
 char *get_next_line(int fd)
 {
-	char *res = malloc(100); 
-	char buffer[BUFFER_SIZE + 1];
-		int bytes;
-		int i = 0;
-		int j;
-		if (!res)
-			return NULL;
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		while (bytes > 0)
-		{
-			
-			j = 0;
-			while (buffer[j])
-			{
-				res[i] = buffer[j];
-				if (buffer[j] == '\n')
-				{
-					res[i] = '\0';
-					printf("%c res:",res[i]);
-					return res;
-					
-				}
-				ft_temporaria(buffer, bytes);
-				i++;
-				j++;
-			}	
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		//armazenar o q ta no buffer
-		//need: um funcao que vai fz malloc de bytes, e dar free tambem o parametro
-		// limpar o buffer
-		
-		}
-	if (i == 0)
-	{
-		free(res);
-		return NULL;
-	}
-	res[i] = '\0';
-	return res;
+	
 }
 
 int main(void) 
@@ -68,8 +54,9 @@ char *ln;
 	if (fd < 0)
 		return 1; 
 ln = get_next_line(fd); 
-	if (ln) 
-		printf("%s", ln);
- close(fd); 
- return 0; 
+	while ((ln = get_next_line(fd)) != NULL)
+{
+	printf("%s", ln);
+	free(ln);
+}
 }

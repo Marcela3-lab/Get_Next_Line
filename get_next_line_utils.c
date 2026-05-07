@@ -3,48 +3,76 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marcebar <marcebar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marcela <marcela@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 11:32:27 by marcebar          #+#    #+#             */
-/*   Updated: 2026/05/05 17:41:36 by marcebar         ###   ########.fr       */
+/*   Updated: 2026/05/07 03:38:40 by marcela          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
-size_t	ft_strlen(const char *s)
+#include "get_next_line.h"
+
+size_t	ft_strlen(char *s)
 {
 	size_t	i;
 
 	i = 0;
+	if (!s)
+		return (0);
 	while (s[i] != '\0')
 		i++;
 	return (i);
 }
-char	*ft_temporaria(char const *buf_temp, char const *bytes)
-{
-	int		len1;
-	int		len2;
-	int		i;
-	char	*s3;
-	int		j;
 
-	j = 0;
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	s3 = malloc((len1 + len2 + 1) * sizeof(char));
-	if (!s3)
-		return (NULL);
+char	*ft_strchr(char *s, int c)
+{
+	int	i;
+	
 	i = 0;
-	while (i < len1)
+	if (!s)
+		return (0);
+	if (c == '\0')
+		return (&s[ft_strlen(s)]);
+	while (s[i] != '\0')
 	{
-		s3[i] = s1[i];
+		if (s[i] == (char) c)
+			return ((char *)&s[i]);
 		i++;
 	}
-	while (j < len2)
+	return (0);
+}
+
+char	*ft_strjoin(char *rest, char *buff_temp)
+{
+	size_t	i;
+	size_t	j;
+	char	*str;
+	i = 0;
+	j = 0;
+	if (!rest)
 	{
-		s3[i + j] = s2[j];
-		j++;
+		rest = (char *)malloc(1 * sizeof(char));
+		rest[0] = '\0';
 	}
-	s3[i + j] = '\0';
-	return (s3);
+	if (!rest || !buff_temp)
+		return (NULL);
+	str = malloc(sizeof(char) * ((ft_strlen(rest) + ft_strlen(buff_temp)) + 1));
+	if (str == NULL)
+		return (NULL);
+	
+	if (rest) 
+	{ 
+		while (rest[i] != '\0') 
+		{ 
+			str[i] = rest[i]; i++; 
+		}
+	 } 
+	 while (buff_temp[j] != '\0') 
+	 { 
+		str[i] = buff_temp[j]; 
+		i++; 
+		j++; 
+	} 
+	str[i] = '\0';
+		
 }
